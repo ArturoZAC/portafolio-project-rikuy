@@ -1,1 +1,575 @@
+/* ============================================================
+   RIKUY TRAVEL — Design System
+   ============================================================ */
+
 @import "tailwindcss";
+
+/* ============================================================
+   TEMA — Colores y fuentes
+   ============================================================ */
+@theme inline {
+  /* ── Colores de marca (nombres específicos) ── */
+  --color-forest: #1a4d33;
+  --color-forest-light: #3d6b4f;
+  --color-wine: #7a2e38;
+  --color-sand: #e8b04b;
+  --color-cream: #faf6f0;
+
+  /* ── Alias genéricos para utility classes ── */
+  --color-primary: #1a4d33;
+  --color-primary-light: #3d6b4f;
+  --color-secondary: #7a2e38;
+  --color-accent: #e8b04b;
+  --color-background: #faf6f0;
+
+  /* ── Neutros ── */
+  --color-white: #ffffff;
+  --color-black: #1a1a1a;
+  --color-muted: #8a8578;
+
+  /* ── Tipografías ── */
+  --font-heading: "Righteous", cursive;
+  --font-body: "Montserrat", sans-serif;
+}
+
+/* ============================================================
+   BASE — Estilos globales
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-black);
+    background-color: var(--color-background);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Headings: todos con Righteous ── */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+  }
+
+  /* ── Tamaños MOBILE (default) ── */
+  h1 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+  h4 {
+    font-size: 24px;
+    line-height: 1.35;
+  }
+  h5,
+  .subtitle1 {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+  h6,
+  .subtitle2 {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+  p,
+  label {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  small {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  /* ── Tamaños DESKTOP (≥768px) ── */
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 56px;
+    }
+    h2 {
+      font-size: 48px;
+    }
+    h3 {
+      font-size: 40px;
+    }
+    h4 {
+      font-size: 32px;
+    }
+    h5,
+    .subtitle1 {
+      font-size: 28px;
+    }
+    h6,
+    .subtitle2 {
+      font-size: 24px;
+    }
+    p,
+    label {
+      font-size: 16px;
+    }
+    small {
+      font-size: 14px;
+    }
+  }
+}
+
+/* ============================================================
+   COMPONENTS — Clases utilitarias
+   ============================================================ */
+@layer components {
+  /* ──────────────────────────────────────────────
+     UTILITARIAS DE TAMAÑO
+     ────────────────────────────────────────────── */
+
+  .display {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    line-height: 1.15;
+  }
+  .lead {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .lead2 {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .h2-hero {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  .h3-card {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.3;
+  }
+  .h1-badge {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .btn-sans {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .display {
+      font-size: 64px;
+    }
+    .lead {
+      font-size: 20px;
+    }
+    .lead2 {
+      font-size: 18px;
+    }
+    .h2-hero {
+      font-size: 56px;
+    }
+    .h3-card {
+      font-size: 30px;
+    }
+  }
+
+  /* ──────────────────────────────────────────────
+     VARIANTE — Blanco (-white)
+     ────────────────────────────────────────────── */
+
+  /* Headings */
+  .h1-white {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--color-white);
+  }
+  .h2-white {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--color-white);
+  }
+  .h3-white {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--color-white);
+  }
+  .h4-white {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    line-height: 1.35;
+    color: var(--color-white);
+  }
+  .h5-white {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--color-white);
+  }
+  .h6-white {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--color-white);
+  }
+
+  /* Body */
+  .p-white {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-white);
+  }
+  .label-white {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-white);
+  }
+  .span-white {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-white);
+  }
+  .small-white {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-white);
+  }
+  .li-white {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-white);
+  }
+
+  /* Subtítulos */
+  .subtitle1-white {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--color-white);
+  }
+  .subtitle2-white {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--color-white);
+  }
+
+  /* Utilitarias */
+  .display-white {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--color-white);
+  }
+  .lead-white {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-white);
+  }
+  .lead2-white {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-white);
+  }
+  .h2-hero-white {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--color-white);
+  }
+  .h3-card-white {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--color-white);
+  }
+  .h1-badge-white {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-white);
+  }
+
+  @media (min-width: 768px) {
+    .h1-white {
+      font-size: 56px;
+    }
+    .h2-white {
+      font-size: 48px;
+    }
+    .h3-white {
+      font-size: 40px;
+    }
+    .h4-white {
+      font-size: 32px;
+    }
+    .h5-white,
+    .subtitle1-white {
+      font-size: 28px;
+    }
+    .h6-white,
+    .subtitle2-white {
+      font-size: 24px;
+    }
+    .p-white,
+    .label-white,
+    .span-white,
+    .li-white {
+      font-size: 16px;
+    }
+    .small-white {
+      font-size: 14px;
+    }
+    .display-white {
+      font-size: 64px;
+    }
+    .lead-white {
+      font-size: 20px;
+    }
+    .lead2-white {
+      font-size: 18px;
+    }
+    .h2-hero-white {
+      font-size: 56px;
+    }
+    .h3-card-white {
+      font-size: 30px;
+    }
+  }
+
+  /* ──────────────────────────────────────────────
+     VARIANTE — Primario (-primary)
+     ────────────────────────────────────────────── */
+
+  /* Headings */
+  .h1-primary {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--color-primary);
+  }
+  .h2-primary {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--color-primary);
+  }
+  .h3-primary {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--color-primary);
+  }
+  .h4-primary {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    line-height: 1.35;
+    color: var(--color-primary);
+  }
+  .h5-primary {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--color-primary);
+  }
+  .h6-primary {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--color-primary);
+  }
+
+  /* Body */
+  .p-primary {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-primary);
+  }
+  .label-primary {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-primary);
+  }
+  .span-primary {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-primary);
+  }
+  .small-primary {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-primary);
+  }
+  .li-primary {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-primary);
+  }
+
+  /* Subtítulos */
+  .subtitle1-primary {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--color-primary);
+  }
+  .subtitle2-primary {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--color-primary);
+  }
+
+  /* Utilitarias */
+  .display-primary {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--color-primary);
+  }
+  .lead-primary {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-primary);
+  }
+  .lead2-primary {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-primary);
+  }
+  .h2-hero-primary {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--color-primary);
+  }
+  .h3-card-primary {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--color-primary);
+  }
+  .h1-badge-primary {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 768px) {
+    .h1-primary {
+      font-size: 56px;
+    }
+    .h2-primary {
+      font-size: 48px;
+    }
+    .h3-primary {
+      font-size: 40px;
+    }
+    .h4-primary {
+      font-size: 32px;
+    }
+    .h5-primary,
+    .subtitle1-primary {
+      font-size: 28px;
+    }
+    .h6-primary,
+    .subtitle2-primary {
+      font-size: 24px;
+    }
+    .p-primary,
+    .label-primary,
+    .span-primary,
+    .li-primary {
+      font-size: 16px;
+    }
+    .small-primary {
+      font-size: 14px;
+    }
+    .display-primary {
+      font-size: 64px;
+    }
+    .lead-primary {
+      font-size: 20px;
+    }
+    .lead2-primary {
+      font-size: 18px;
+    }
+    .h2-hero-primary {
+      font-size: 56px;
+    }
+    .h3-card-primary {
+      font-size: 30px;
+    }
+  }
+
+  /* ──────────────────────────────────────────────
+     VARIANTE — Muted (-muted) solo para body text
+     ────────────────────────────────────────────── */
+
+  .p-muted {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .span-muted {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .small-muted {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .p-muted,
+    .span-muted {
+      font-size: 16px;
+    }
+    .small-muted {
+      font-size: 14px;
+    }
+  }
+}
