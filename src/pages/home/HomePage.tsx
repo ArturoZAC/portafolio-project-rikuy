@@ -1,9 +1,23 @@
-import { Container } from '@/ui/Container'
+import { Hero } from "./components/Hero";
+import { About } from "./components/About";
+import { Process } from "./components/Process";
+import { Offers } from "./components/Offers";
+import { Packages } from "./components/Packages";
+import { WhyUs } from "./components/WhyUs";
+import { FAQ } from "./components/FAQ";
+import { ContactCta } from "./components/ContactCta";
 
 export function HomePage() {
   return (
-    <Container className="py-20">
-      <h1>Rikuy Landing Page</h1>
-    </Container>
-  )
+    <>
+      <Hero />
+      <About />
+      <Process />
+      <Offers />
+      <Packages />
+      <WhyUs />
+      <FAQ />
+      <ContactCta />
+    </>
+  );
 }
