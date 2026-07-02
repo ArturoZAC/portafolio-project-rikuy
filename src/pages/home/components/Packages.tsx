@@ -38,10 +38,10 @@ export function Packages() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.5, delay: (i % 6) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+              className="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
             >
               {/* Image placeholder */}
-              <div className="relative h-48 bg-forest/10 overflow-hidden">
+              <div className="relative h-48 bg-forest/10 overflow-hidden shrink-0">
                 <div
                   className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
                   style={{
@@ -65,19 +65,22 @@ export function Packages() {
               </div>
 
               {/* Content */}
-              <div className="p-5">
-                <div className="flex items-start gap-1 mb-1">
-                  <IconMapPin size={14} className="text-wine shrink-0 mt-0.5" />
-                  <span className="span-muted text-xs">{pkg.subtitle}</span>
+              <div className="flex-1 flex flex-col p-5">
+                <div className="flex-1">
+                  <div className="flex items-start gap-1 mb-1">
+                    <IconMapPin size={14} className="text-wine shrink-0 mt-0.5" />
+                    <span className="span-muted text-xs">{pkg.subtitle}</span>
+                  </div>
+
+                  <h3 className="h4 text-forest mb-2">{pkg.title}</h3>
+
+                  <p className="leading-relaxed">{pkg.description}</p>
                 </div>
 
-                <h3 className="h4 text-forest mb-2">{pkg.title}</h3>
-
-                <p className="p-muted text-sm">{pkg.description}</p>
-
-                <div className="flex items-center justify-between mt-4 pt-4 border-t border-forest/10">
+                {/* Precio + botón — siempre al fondo */}
+                <div className="flex items-center justify-between pt-4 mt-4 border-t border-forest/10">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="display text-forest">
+                    <span className="h4 text-wine font-bold">
                       S/ {pkg.price}
                     </span>
                     <span className="span-muted text-xs">{pkg.currency}</span>

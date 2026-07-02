@@ -46,7 +46,7 @@ const benefits = [
 
 export function WhyUs() {
   return (
-    <section className="py-24 lg:py-32 bg-white">
+    <section className="py-24 lg:py-32 bg-cream">
       <Container>
         {/* Header */}
         <motion.div
@@ -80,7 +80,7 @@ export function WhyUs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group p-6 lg:p-8 rounded-2xl bg-cream hover:bg-forest transition-colors duration-300"
+                className="group p-6 lg:p-8 rounded-2xl bg-white hover:bg-forest transition-colors duration-300"
               >
                 <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-wine mb-4 group-hover:bg-forest/20 group-hover:text-sand transition-colors duration-300">
                   <Icon size={24} />

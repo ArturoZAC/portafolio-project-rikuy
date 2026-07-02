@@ -64,12 +64,13 @@ export function Header() {
             </button>
           ))}
 
-          {/* Botón verde con WhatsApp */}
+          {/* Botón WhatsApp */}
           <a
             href={`https://wa.me/${whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-sans inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest text-white hover:bg-forest/90 transition-all active:scale-[0.98]"
+            className="btn-sans inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white transition-all active:scale-[0.98] hover:brightness-110"
+            style={{ backgroundColor: "#25D366" }}
           >
             <IconBrandWhatsapp size={18} />
             Cotiza ahora
@@ -113,7 +114,8 @@ export function Header() {
                 href={`https://wa.me/${whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sans inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-forest text-white hover:bg-forest/90 transition-all active:scale-[0.98]"
+                className="btn-sans inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-white transition-all active:scale-[0.98] hover:brightness-110"
+                style={{ backgroundColor: "#25D366" }}
               >
                 <IconBrandWhatsapp size={18} />
                 Cotiza ahora

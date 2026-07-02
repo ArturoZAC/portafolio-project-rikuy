@@ -99,52 +99,54 @@ export function Offers() {
                 </div>
 
                 <div className="flex-1 flex flex-col p-6 lg:p-8 pl-8 lg:pl-10">
-                  {/* Header */}
-                  <div className="flex items-start gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-wine shrink-0">
-                      <IconGift size={20} />
-                    </div>
-                    <div>
-                      <h3 className="h4 text-forest">{pkg.title}</h3>
-                      <div className="flex items-center gap-2 mt-0.5">
-                        <span className="span-muted text-xs">{pkg.subtitle}</span>
-                        <span className="opacity-20">·</span>
-                        <span className="span-muted text-xs">{pkg.duration}</span>
+                  {/* Header + Description — ocupan el espacio disponible */}
+                  <div className="flex-1">
+                    <div className="flex items-start gap-3 mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-wine shrink-0">
+                        <IconGift size={20} />
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Description — tamaño default, color black */}
-                  <p className="mb-5 leading-relaxed">
-                    {pkg.description}
-                  </p>
-
-                  {/* Price box — rediseñado */}
-                  <div className="bg-cream rounded-xl p-4 mb-5">
-                    <div className="flex items-end justify-between gap-4">
                       <div>
-                        <span className="span-muted text-[10px] uppercase tracking-wider block mb-1">Precio especial</span>
-                        <div className="flex items-baseline gap-2">
-                          <span className="h4 text-wine font-bold">S/ {pkg.price}</span>
-                          <span className="span-muted text-xs line-through">S/ {pkg.originalPrice}</span>
+                        <h3 className="h4 text-forest">{pkg.title}</h3>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <span className="span-muted text-xs">{pkg.subtitle}</span>
+                          <span className="opacity-20">·</span>
+                          <span className="span-muted text-xs">{pkg.duration}</span>
                         </div>
                       </div>
-                      <div className="shrink-0 bg-wine/10 text-wine text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap">
-                        Ahorras S/ {savings}
-                      </div>
                     </div>
+
+                    <p className="leading-relaxed">
+                      {pkg.description}
+                    </p>
                   </div>
 
-                  {/* CTA — pegada al fondo */}
-                  <a
-                    href={`https://wa.me/${whatsapp}?text=¡Hola!%20Quiero%20reservar%20el%20paquete%20${encodeURIComponent(pkg.title)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-sans inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-forest text-white hover:bg-forest/90 transition-all active:scale-[0.98] mt-auto"
-                  >
-                    <IconBrandWhatsapp size={18} />
-                    Reservar ahora
-                  </a>
+                  {/* Precio + CTA — bloque fijo al fondo */}
+                  <div>
+                    <div className="bg-cream rounded-xl p-4 mb-4 mt-5">
+                      <div className="flex items-end justify-between gap-4">
+                        <div>
+                          <span className="span-muted text-[10px] uppercase tracking-wider block mb-1">Precio especial</span>
+                          <div className="flex items-baseline gap-2">
+                            <span className="h4 text-wine font-bold">S/ {pkg.price}</span>
+                            <span className="span-muted text-xs line-through">S/ {pkg.originalPrice}</span>
+                          </div>
+                        </div>
+                        <div className="shrink-0 bg-wine/10 text-wine text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap">
+                          Ahorras S/ {savings}
+                        </div>
+                      </div>
+                    </div>
+
+                    <a
+                      href={`https://wa.me/${whatsapp}?text=¡Hola!%20Quiero%20reservar%20el%20paquete%20${encodeURIComponent(pkg.title)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-sans inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-forest text-white hover:bg-forest/90 transition-all active:scale-[0.98]"
+                    >
+                      <IconBrandWhatsapp size={18} />
+                      Reservar ahora
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             )

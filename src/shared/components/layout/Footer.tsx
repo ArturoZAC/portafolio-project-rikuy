@@ -27,7 +27,7 @@ export function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <img src={logoSrc} alt="Rikuy Travel" className="h-10 w-auto mb-4 brightness-0 invert" />
+            <img src={logoSrc} alt="Rikuy Travel" className="h-20 w-auto mb-4 brightness-0 invert" />
             <p className="text-white/60 text-sm max-w-xs">
               No vendemos paquetes. Construimos historias que se cuentan por años.
             </p>

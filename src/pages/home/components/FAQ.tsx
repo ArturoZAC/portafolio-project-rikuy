@@ -53,7 +53,7 @@ export function FAQ() {
                 onClick={() => toggle(i)}
                 className="flex items-center justify-between w-full text-left px-6 py-5"
               >
-                <span className="p-white text-sm">{item.question}</span>
+                <span className="lead2-white">{item.question}</span>
                 <motion.div
                   animate={{ rotate: openIndex === i ? 180 : 0 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -73,7 +73,7 @@ export function FAQ() {
                     className="overflow-hidden"
                   >
                     <div className="px-6 pb-5 pt-0">
-                      <p className="p-white/70 text-sm">{item.answer}</p>
+                      <p className="p-white">{item.answer}</p>
                     </div>
                   </motion.div>
                 )}

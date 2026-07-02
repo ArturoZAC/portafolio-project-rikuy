@@ -1,27 +1,60 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useState, useRef, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { IconSend, IconMapPin, IconPhone, IconMail, IconClock } from '@tabler/icons-react'
+import { IconSend, IconMapPin, IconPhone, IconMail, IconClock, IconChevronDown } from '@tabler/icons-react'
 import { Container } from '@/ui/Container'
 import { contactSchema, type ContactFormData } from '@/pages/home/schemas/contact'
 
+const DESTINATIONS = [
+  { value: '', label: 'Selecciona un destino' },
+  { value: 'valle-sagrado', label: 'Valle Sagrado' },
+  { value: 'machu-picchu', label: 'Machu Picchu' },
+  { value: 'arequipa', label: 'Arequipa y Colca' },
+  { value: 'amazonia', label: 'Amazonía' },
+  { value: 'norte', label: 'Norte del Perú' },
+  { value: 'titicaca', label: 'Lago Titicaca' },
+  { value: 'otro', label: 'Otro / No sé aún' },
+] as const
+
 export function ContactCta() {
+  const [open, setOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
   const {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   })
 
+  const watchDestination = watch('destination')
+
+  const selectedLabel =
+    DESTINATIONS.find((d) => d.value === watchDestination)?.label ||
+    'Selecciona un destino'
+
   const onSubmit = async (_data: ContactFormData) => {
-    // Simula envío — en prod iría a un servicio de email / CRM
     await new Promise((r) => setTimeout(r, 1200))
     reset()
   }
+
+  /* Cerrar dropdown al hacer clic fuera */
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   return (
     <section id="contact" className="py-24 lg:py-32 bg-cream">
@@ -41,7 +74,7 @@ export function ContactCta() {
               ¿Listo para tu{' '}
               <span className="text-wine">próxima historia?</span>
             </h2>
-            <p className="lead2 text-forest/70 mt-4 max-w-md">
+            <p className="text-forest/70 mt-4 max-w-md">
               Cuéntanos qué sueñas y te enviaremos una propuesta personalizada
               en menos de 24 horas.
             </p>
@@ -65,7 +98,7 @@ export function ContactCta() {
                       <Icon size={18} />
                     </div>
                     <div>
-                      <p className="span-muted text-xs">{item.label}</p>
+                      <p className="span-muted">{item.label}</p>
                       <p className="p-forest">{item.value}</p>
                     </div>
                   </div>
@@ -87,7 +120,7 @@ export function ContactCta() {
             >
               {/* Name */}
               <div>
-                <label htmlFor="name" className="label text-forest text-xs mb-1.5 block">
+                <label htmlFor="name" className="label text-forest mb-1.5 block">
                   Nombre completo *
                 </label>
                 <input
@@ -104,7 +137,7 @@ export function ContactCta() {
               {/* Email + Phone */}
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="email" className="label text-forest text-xs mb-1.5 block">
+                  <label htmlFor="email" className="label text-forest mb-1.5 block">
                     Email *
                   </label>
                   <input
@@ -119,7 +152,7 @@ export function ContactCta() {
                   )}
                 </div>
                 <div>
-                  <label htmlFor="phone" className="label text-forest text-xs mb-1.5 block">
+                  <label htmlFor="phone" className="label text-forest mb-1.5 block">
                     Teléfono
                   </label>
                   <input
@@ -135,30 +168,61 @@ export function ContactCta() {
                 </div>
               </div>
 
-              {/* Destination */}
-              <div>
-                <label htmlFor="destination" className="label text-forest text-xs mb-1.5 block">
+              {/* Destination — Custom animated select */}
+              <div ref={dropdownRef} className="relative">
+                <label className="label text-forest mb-1.5 block">
                   Destino de interés
                 </label>
-                <select
-                  id="destination"
-                  {...register('destination')}
-                  className="w-full px-4 py-3 rounded-lg border border-forest/20 bg-cream/50 text-forest text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 transition-all"
+                <button
+                  type="button"
+                  onClick={() => setOpen(!open)}
+                  className="w-full px-4 py-3 rounded-lg border border-forest/20 bg-cream/50 text-sm text-left flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-forest/30 transition-all"
                 >
-                  <option value="">Selecciona un destino</option>
-                  <option value="valle-sagrado">Valle Sagrado</option>
-                  <option value="machu-picchu">Machu Picchu</option>
-                  <option value="arequipa">Arequipa y Colca</option>
-                  <option value="amazonia">Amazonía</option>
-                  <option value="norte">Norte del Perú</option>
-                  <option value="titicaca">Lago Titicaca</option>
-                  <option value="otro">Otro / No sé aún</option>
-                </select>
+                  <span className={watchDestination ? 'text-forest' : 'text-forest/30'}>
+                    {selectedLabel}
+                  </span>
+                  <motion.div
+                    animate={{ rotate: open ? 180 : 0 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <IconChevronDown size={18} className="text-forest/40" />
+                  </motion.div>
+                </button>
+
+                <AnimatePresence>
+                  {open && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8, scaleY: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                      exit={{ opacity: 0, y: -8, scaleY: 0.95 }}
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute z-20 mt-1 w-full bg-white rounded-xl border border-forest/10 shadow-lg overflow-hidden origin-top"
+                    >
+                      {DESTINATIONS.map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => {
+                            setValue('destination', opt.value)
+                            setOpen(false)
+                          }}
+                          className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
+                            watchDestination === opt.value
+                              ? 'bg-forest text-white'
+                              : 'text-forest hover:bg-cream'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Message */}
               <div>
-                <label htmlFor="message" className="label text-forest text-xs mb-1.5 block">
+                <label htmlFor="message" className="label text-forest mb-1.5 block">
                   Mensaje *
                 </label>
                 <textarea

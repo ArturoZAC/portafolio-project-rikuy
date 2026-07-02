@@ -50,6 +50,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  button {
+    cursor: pointer;
+  }
+
   /* ── Headings: todos con Righteous ── */
   h1,
   h2,

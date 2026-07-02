@@ -121,7 +121,7 @@ export const PACKAGES_DATA: Package[] = [
     title: 'Machu Picchu Clásico',
     subtitle: 'Cusco · 5 días',
     description:
-      'La ruta completa: Cusco, Valle Sagrado y el amanecer en Machu Picchu con guía nativo.',
+      'La ruta completa: Cusco, Valle Sagrado y el amanecer en Machu Picchu con guía nativo. Incluye transporte, ingresos y alimentación durante todo el recorrido.',
     price: 3290,
     currency: 'PEN',
     duration: '5 días / 4 noches',
@@ -181,10 +181,10 @@ export const PACKAGES_DATA: Package[] = [
   },
   {
     id: 'cusco-especial',
-    title: 'Cusco Especial + Montaña 7 Colores',
+    title: 'Cusco + Vinicunca',
     subtitle: 'Cusco · 6 días',
     description:
-      'La experiencia cusqueña definitiva: Ciudad Imperial, Valle Sagrado, Machu Picchu y la espectacular Montaña de 7 Colores.',
+      'Ciudad Imperial, Valle Sagrado, la espectacular Montaña de 7 Colores y el mejor café de la región. Incluye guía local, alimentación y transporte.',
     price: 4190,
     currency: 'PEN',
     duration: '6 días / 5 noches',
