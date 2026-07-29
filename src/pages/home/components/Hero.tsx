@@ -2,9 +2,6 @@
 
 import { motion } from "framer-motion";
 import { IconArrowRight } from "@tabler/icons-react";
-// TODO: Reemplazar con imagen real de Machu Picchu / Valle Sagrado
-// import heroImg from '@/assets/images/hero-machu-picchu.jpg'
-
 export function Hero() {
   const scrollToContact = () => {
     document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
@@ -19,7 +16,7 @@ export function Hero() {
       <div
         className="absolute inset-0 bg-cover bg-center z-0"
         style={{
-          backgroundImage: `url(https://picsum.photos/seed/rikuy-andes/1600/1000)`,
+          backgroundImage: `url(https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1600&q=80)`,
         }}
       />
 
@@ -72,11 +69,11 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="hidden lg:flex items-center justify-center"
           >
-            <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
               <div
                 className="absolute inset-0 bg-cover bg-center"
                 style={{
-                  backgroundImage: `url(https://picsum.photos/seed/rikuy-machupicchu/800/1000)`,
+                  backgroundImage: `url(https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80)`,
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/30 to-transparent" />

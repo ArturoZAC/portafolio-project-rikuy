@@ -13,8 +13,8 @@ export function WhatsAppFloat() {
     <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
       {/* Label */}
       <motion.span
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="btn-sans text-sm whitespace-nowrap bg-white px-4 py-2 rounded-full shadow-lg text-forest"
       >
